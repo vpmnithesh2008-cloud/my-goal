@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Beacon | Parent dashboard</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://unpkg.com/lucide-static@0.468.0/font/lucide.css">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="app-shell">
+		<aside class="sidebar">
+			<a class="brand" href="#overview" aria-label="Beacon home"><span class="brand-mark"><i class="icon icon-sparkles"></i></span><span>beacon</span></a>
+			<div class="profile-mini">
+				<div class="avatar">AR</div>
+				<div><strong>Ananya Rao</strong><span>Parent account</span></div>
+				<button class="icon-button subtle" aria-label="Account menu"><i class="icon icon-chevron-down"></i></button>
+			</div>
+			<nav class="nav" aria-label="Main navigation">
+				<p class="nav-label">Workspace</p>
+				<a class="nav-link active" href="#overview"><i class="icon icon-layout-dashboard"></i>Overview</a>
+				<a class="nav-link" href="#transport"><i class="icon icon-bus-front"></i>Transport <span class="nav-dot"></span></a>
+				<a class="nav-link" href="#learning"><i class="icon icon-book-open"></i>Learning</a>
+				<a class="nav-link" href="#attendance"><i class="icon icon-scan-line"></i>Attendance</a>
+				<a class="nav-link" href="#calendar"><i class="icon icon-calendar-days"></i>Calendar</a>
+				<a class="nav-link" href="#fees"><i class="icon icon-receipt"></i>Fees</a>
+			</nav>
+			<div class="sidebar-bottom">
+				<div class="help-card"><div class="help-icon"><i class="icon icon-headphones"></i></div><strong>Need a hand?</strong><p>Our school office is here to help.</p><button class="text-button">Contact office <i class="icon icon-arrow-up-right"></i></button></div>
+				<a class="nav-link" href="#settings"><i class="icon icon-settings-2"></i>Settings</a>
+			</div>
+		</aside>
+
+		<main class="main-content" id="overview">
+			<header class="topbar"><div class="breadcrumb"><span>Parent portal</span><i class="icon icon-chevron-right"></i><strong>Overview</strong></div><div class="top-actions"><button class="icon-button notification" aria-label="Notifications"><i class="icon icon-bell"></i><span></span></button><div class="avatar small">AR</div></div></header>
+			<div class="content-wrap">
+				<section class="welcome-row"><div><p class="eyebrow">Tuesday, 18 June 2024 <span class="live-pill"><b></b>Live updates</span></p><h1>Track Aarav’s school bus.</h1><p class="subheading">A calm view of the journey, updated in real time.</p></div><button class="outline-button" id="refreshButton"><i class="icon icon-refresh-cw"></i> Refresh updates</button></section>
+
+				<div id="react-tracker-root"></div>
+
+				<section class="hero-grid">
+					<article class="boarding-card card" id="journey-summary">
+						<div class="card-top"><div><p class="eyebrow warm">Morning journey</p><h2>Aarav is on the way</h2></div><span class="status-tag success"><i class="icon icon-check"></i> Boarded</span></div>
+						<div class="boarding-body"><div class="journey-time"><span>07:42</span><small>AM</small></div><div class="journey-copy"><strong>Boarded bus <span>TN 09 AB 2456</span></strong><p>Oakwood stop · 3 min ago</p></div><div class="journey-badge"><i class="icon icon-bus-front"></i></div></div>
+						<div class="route-progress"><div class="progress-line"><span></span></div><div class="route-labels"><span>Home stop<br><strong>07:39 AM</strong></span><span class="current">On route<br><strong>Now</strong></span><span class="right">School gate<br><strong>08:18 AM</strong></span></div></div>
+						<button class="card-link" data-view="transport">View live bus location <i class="icon icon-arrow-up-right"></i></button>
+					</article>
+					<article class="attendance-card card" id="attendance"><div class="card-top"><div><p class="eyebrow">Classroom attendance</p><h2>Today’s attendance</h2></div><button class="more-button" aria-label="More attendance options"><i class="icon icon-more-horizontal"></i></button></div><div class="attendance-status"><div class="check-circle"><i class="icon icon-check"></i></div><div><strong>Entered classroom</strong><p>08:26 AM · Grade 6A</p></div></div><div class="entry-row"><span>Entry logged</span><strong>08:26 AM</strong></div><div class="entry-row muted"><span>Exit time</span><strong>Pending</strong></div><button class="card-link" data-view="attendance">See attendance history <i class="icon icon-arrow-up-right"></i></button></article>
+				</section>
+
+				<section class="section-head" id="learning"><div><p class="eyebrow">School day at a glance</p><h2>Keep up with Aarav</h2></div><div class="segmented"><button class="selected" data-filter="all">All updates</button><button data-filter="learning">Learning</button><button data-filter="school">School</button></div></section>
+				<section class="updates-grid">
+					<article class="update-card card" data-category="learning"><div class="update-icon coral"><i class="icon icon-clipboard-check"></i></div><div class="update-content"><span class="update-time">Yesterday · 6:15 PM</span><h3>Daily learning update</h3><p>Mathematics test on fractions and decimals tomorrow. Revise pages 42–48.</p><div class="attachment"><i class="icon icon-file-text"></i><span>Maths revision guide.pdf</span><i class="icon icon-download"></i></div></div></article>
+					<article class="update-card card" data-category="learning"><div class="update-icon blue"><i class="icon icon-key-round"></i></div><div class="update-content"><span class="update-time">Yesterday · 4:32 PM</span><h3>Science test pack is ready</h3><p>Question paper and answer key from today’s test are now available.</p><button class="inline-action" data-toast="Opening the Science test pack"><i class="icon icon-external-link"></i> View test pack</button></div></article>
+					<article class="update-card card" data-category="school"><div class="update-icon yellow"><i class="icon icon-trophy"></i></div><div class="update-content"><span class="update-time">Monday · 5:08 PM</span><h3>English assessment results</h3><p>Aarav scored <strong>42 / 50</strong> and placed <strong>7th</strong> in class.</p><div class="result-row"><span>Grade <b>A</b></span><span>Class average <b>38.4</b></span><span>Rank <b>#7</b></span></div></div></article>
+				</section>
+
+				<section class="bottom-grid"><article class="calendar-panel card" id="calendar"><div class="card-top"><div><p class="eyebrow">Coming up</p><h2>School calendar</h2></div><button class="card-link top-link" data-view="calendar">View calendar <i class="icon icon-arrow-up-right"></i></button></div><div class="event-list"><div class="event"><div class="date-block"><b>21</b><span>JUN</span></div><div><strong>International Yoga Day</strong><p>School assembly · 8:30 AM</p></div><span class="event-type">Event</span></div><div class="event"><div class="date-block holiday"><b>24</b><span>JUN</span></div><div><strong>School holiday</strong><p>Monday, 24 June</p></div><span class="event-type holiday-text">Holiday</span></div></div></article><article class="fees-panel card" id="fees"><div class="card-top"><div><p class="eyebrow">Fee account</p><h2>Term 1 fees</h2></div><i class="icon icon-receipt-text panel-icon"></i></div><div class="fee-amount"><span>Outstanding</span><strong>₹ 12,500</strong></div><div class="fee-progress"><span></span></div><div class="fee-meta"><span>Paid ₹ 37,500</span><span>Total ₹ 50,000</span></div><button class="dark-button" data-toast="Opening fee details">View fee details <i class="icon icon-arrow-up-right"></i></button></article></section>
+				<footer><span>Beacon Parent Portal</span><span>Last synced just now <i class="icon icon-check-circle-2"></i></span></footer>
+			</div>
+		</main>
+	</div>
+	<dialog class="tracker-dialog" id="trackerDialog">
+		<div class="dialog-head"><div><p class="eyebrow">Transport tracking</p><h2>Find a school bus</h2></div><button class="icon-button" id="closeTracker" aria-label="Close bus tracker"><i class="icon icon-x"></i></button></div>
+		<form class="bus-search" id="busSearch"><label for="busNumber">Bus number</label><div><input id="busNumber" value="TN 09 AB 2456" placeholder="e.g. TN 09 AB 2456"><button type="submit"><i class="icon icon-search"></i> Search</button></div></form>
+		<div class="tracker-result"><div class="result-heading"><div><span class="status-tag success"><i class="icon icon-radio"></i> Live now</span><h3>Bus TN 09 AB 2456</h3><p>Route 04 · Oakwood to Greenfield Academy</p></div><div class="eta"><strong>08:18</strong><span>AM at school</span></div></div><div class="mini-map"><div class="map-road road-one"></div><div class="map-road road-two"></div><i class="icon icon-map-pin home-pin"></i><div class="bus-pin"><i class="icon icon-bus-front"></i></div><i class="icon icon-school school-pin"></i></div><div class="history"><div><span>07:39 AM</span><strong>Oakwood stop</strong></div><div class="history-active"><span>Now</span><strong>On route</strong></div><div><span>08:18 AM</span><strong>School gate</strong></div></div></div>
+		<p class="tracker-note"><i class="icon icon-bell-ring"></i> You’ll get a notification when Aarav boards the return bus at 4:10 PM.</p>
+	</dialog>
+	<div class="toast" id="toast" role="status"><i class="icon icon-check-circle-2"></i><span>Updates refreshed</span></div>
+	<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+	<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+	<script src="app.jsx"></script>
+	<script src="app.js"></script>
+</body>
+</html>
